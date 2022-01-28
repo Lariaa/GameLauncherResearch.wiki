@@ -141,3 +141,10 @@ Content-Length: 1803
     "playerSessionId": ""
 }
 ```
+
+
+## Ressources
+* https://github.com/ngo/win-frida-scripts
+* https://github.com/claabs/uplay-install-reverse
+* https://github.com/lutris/lutris/tree/master/lutris/util/ubisoft
+* https://github.com/FriendsOfGalaxy/galaxy-integration-uplay
