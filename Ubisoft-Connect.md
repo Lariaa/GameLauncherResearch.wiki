@@ -142,6 +142,60 @@ Content-Length: 1803
 }
 ```
 
+Activating Invalid Keys:
+
+```
+POST /v3/profiles/me/events HTTP/1.1
+Host: public-ubiservices.ubi.com
+User-Agent: Massgate
+Cache-Control: private, no-cache, no-transform
+Pragma: no-cache, no-transform
+Ubi-AppId: f68a4bb5-608a-4ff2-8123-be8ef797e0a6
+Authorization: Ubi_v1 t=
+Ubi-SessionId: 
+Content-Type: application/json
+Content-Length: 647
+{
+    "events": [{
+        "type": "custom.ActivateProduct",
+        "seqId": 33,
+        "createdDate": "2022-01-28T09:15:25.000Z",
+        "contexts": [],
+        "typeData": {},
+        "obj": {
+            "buildNumber": 10647,
+            "clientVersion": "129.0",
+            "ownedGames": 14,
+            "packageId": 0,
+            "gameId": 0,
+            "brandId": 0,
+            "failReason": "KEYNOTFOUND",
+            "nbKeyAttempts": 3,
+            "banned": false,
+            "activationTime": 25503,
+            "initiatedFrom": "UPLAYMENU",
+            "currentGroup": "NORMAL",
+            "previousGroup": "NORMAL",
+            "nbNormalGames": 14,
+            "nbSteamGames": 0,
+            "productType": "PAYED",
+            "userType": "NORMAL",
+            "mAccount": false
+        }
+    }],
+    "spaceId": "",
+    "gameSessionId": "",
+    "playerSessionId": ""
+}
+```
+
+
+
+
+
+
+
+
 
 ## Ressources
 * https://github.com/ngo/win-frida-scripts
