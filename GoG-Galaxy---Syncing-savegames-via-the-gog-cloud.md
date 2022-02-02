@@ -69,7 +69,7 @@ Expect: 100-continue
 
 Upload error:
 
-if you fail to add the correct **gog_request_id** the server will reply with:
+if you fail to add the correct **_gog_request_id** the server will reply with:
 
 ```
 {
@@ -78,6 +78,6 @@ if you fail to add the correct **gog_request_id** the server will reply with:
 }
 ```
 
-TODO: figure out how the gog_request_id is generated.
+TODO: figure out how the _gog_request_id is generated.
 
 
