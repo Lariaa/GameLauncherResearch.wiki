@@ -2,7 +2,7 @@ Cloudsync for Savegames:
 
 To see if a certain game supports this feature we ask for the ****buildid****
 
-`GET /components/galaxy_client/clients/buildid?component_version=2.0.43 HTTP/1.1
+`GET /components/galaxy_client/clients/<BUILDID>?component_version=2.0.43 HTTP/1.1
 Host    remote-config.gog.com`
 
 for DeusEx: Mankind Divided
