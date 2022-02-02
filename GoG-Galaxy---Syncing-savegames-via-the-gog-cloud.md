@@ -66,6 +66,8 @@ Authorization: Bearer
 Content-Length: 32250
 Expect: 100-continue
 ```
+Game used for this example is Disco Elysium.
+
 
 Upload error:
 
