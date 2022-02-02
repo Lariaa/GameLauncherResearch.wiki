@@ -277,7 +277,6 @@ Do you see a patetrn here? 😄
 
 ```
 GET https://cdn.gog.com/content-system/v2/meta/GALAXY_PATH
-https://cdn.gog.com/content-system/v2/meta/9f/ec/9fecd730b966b6bb89048c407ca5a691
 ```
 ```json
 {
