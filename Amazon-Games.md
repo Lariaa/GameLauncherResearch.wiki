@@ -2093,7 +2093,176 @@ Content-Length: 45147
     }
 }
 ```
+## Account Entitlement
+
+```
+POST https://gaming.amazon.com/graphql HTTP/1.1
+Host: gaming.amazon.com
+User-Agent: GraphQL.Client/3.2.2.0
+x-amz-access-token: Atna|XXXX
+client-id: AmazonGamesApp
+prime-gaming-language: de-DE
+Content-Type: application/json; charset=utf-8
+Content-Length: 80
+
+{
+    "query": "query{currentUser{isTwitchPrime,isAmazonPrime,twitchAccounts{tuid}}}"
+}
+```
+```
+HTTP/1.1 200 OK
+Server: Server
+Date: Thu, 03 Feb 2022 12:35:13 GMT
+Connection: keep-alive
+x-amz-rid: Y3QN5W767M14G9PHZA8Q
+Set-Cookie: session-id=140-6279666-3732436; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Set-Cookie: session-id-time=2082787201l; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+X-Amzn-Trace-Id: Root=1-00000000-000000000000000000000000;
+Vary: Origin,Content-Type,Accept-Encoding,X-Amzn-CDN-Cache,X-Amzn-AX-Treatment,User-Agent
+Permissions-Policy: interest-cohort=()
+Content-Length: 88
+
+{
+    "data": {
+        "currentUser": {
+            "isTwitchPrime": true,
+            "isAmazonPrime": true,
+            "twitchAccounts": []
+        }
+    }
+}
+```
+
+```
+POST https://gaming.amazon.com/graphql HTTP/1.1
+Host: gaming.amazon.com
+User-Agent: GraphQL.Client/3.2.2.0
+x-amz-access-token: Atna|XXXX
+client-id: AmazonGamesApp
+prime-gaming-language: de-DE
+Content-Type: application/json; charset=utf-8
+Content-Length: 306
+{
+    "query": "query{primeBenefitStrings(primeMarketplaceCountryCode:null){gameBenefits{title,headline,subheadline,details},shippingBenefits{title,headline,subheadline,details},videoBenefits{title,headline,subheadline,details},twitchBenefits{title,headline,subheadline,details},primeOffer,benefitSummaryList}}"
+}
+```
+
+```
+HTTP/1.1 200 OK
+Server: Server
+Date: Thu, 03 Feb 2022 12:35:13 GMT
+Connection: keep-alive
+x-amz-rid: EC63QAJV58YX5C9SYQSD
+Set-Cookie: session-id=135-6581662-1471358; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Set-Cookie: session-id-time=2082787201l; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+X-Amzn-Trace-Id: Root=1-00000000-000000000000000000000000;
+Vary: Origin,Content-Type,Accept-Encoding,X-Amzn-CDN-Cache,X-Amzn-AX-Treatment,User-Agent
+Permissions-Policy: interest-cohort=()
+Content-Length: 2030
 
 
+{
+    "data": {
+        "primeBenefitStrings": {
+            "gameBenefits": {
+                "title": "SPIELE UND LOOT",
+                "headline": "Hol dir jeden Monat kostenlose Spiele und Loot-Pakete im Spiel",
+                "subheadline": "In deiner Amazon Prime-Mitgliedschaft sind kostenlos weitere Vorteile enthalten. Jeden Monat erhältst du:",
+                "details": ["Neue Spiele mit Prime, die du für immer behalten darfst", "Werde stärker mit Waffen, Charakteren, Skins, Boosts, Upgrades und mehr"]
+            },
+            "shippingBenefits": {
+                "title": "SCHNELLER, KOSTENLOSER VERSAND",
+                "headline": "Schnelle, kostenlose Lieferung für Millionen von Artikeln",
+                "subheadline": "Mehr von dem, was du liebst, auf noch mehr Arten geliefert",
+                "details": ["Kostenloser Premium-Versand", "Same Day-Lieferung: Verfügbar in 20 deutschen Metropolregionen", "Vorabzugriff auf Amazon-Blitzangebote für Spiele, Elektronik, exklusive Marken und andere Rabatte"]
+            },
+            "videoBenefits": {
+                "title": "TV-SHOWS UND FILME",
+                "headline": "Unbegrenzt streamen mit Prime Video",
+                "subheadline": "Tausende von Filmen, Serien und Amazon Originals auf jedem Gerät",
+                "details": ["Schau zu Hause oder unterwegs auf deiner Konsole, deinem Handy, Smart TV und mehr", "Unbegrenztes Streaming in HD-Qualität"]
+            },
+            "twitchBenefits": {
+                "title": "PRIME-STATUS AUF TWITCH",
+                "headline": "Kostenloses Kanalabonnement und mehr",
+                "subheadline": "Unterstütze Streamer und zeige deinen Status mit exklusiven Chat-Optionen",
+                "details": ["Nutze dein kostenloses Kanalabonnement (im Wert von 4,99 €) jeden Monat, um deine Lieblings-Streamer zu unterstützen", "Chatte mit dem Kronen-Abzeichen, nur für Mitglieder", "Exklusive Farben und Emotes für den Twitch-Chat"]
+            },
+            "primeOffer": "Noch heute meinen 30 Tage Prime Gratiszeitraum starten. Nach dem Gratiszeitraum kostet Amazon Prime nur 7,99 €/Monat. Jederzeit kündbar.",
+            "benefitSummaryList": ["Noch heute meinen 30 Tage Prime Gratiszeitraum starten. Nach dem Gratiszeitraum kostet Amazon Prime nur 7,99 €/Monat. Jederzeit kündbar.", "Kostenlose Spiele und Spielinhalte", "Schneller, kostenloser Versand und unbegrenztes Video-Streaming auf Prime Video"]
+        }
+    }
+}
+```
 
+```
+POST https://gaming.amazon.com/graphql HTTP/1.1
+Host: gaming.amazon.com
+User-Agent: GraphQL.Client/3.2.2.0
+x-amz-access-token: Atna|XXXX
+client-id: AmazonGamesApp
+prime-gaming-language: de-DE
+Content-Type: application/json; charset=utf-8
+Content-Length: 55
+
+{
+    "query": "query{primeMarketplace{marketplaceCode,id}}"
+}
+```
+```
+HTTP/1.1 200 OK
+Server: Server
+Date: Thu, 03 Feb 2022 12:35:13 GMT
+Connection: keep-alive
+x-amz-rid: 3EQTAPQNGTS6ZCKS9Q6D
+Set-Cookie: session-id=140-0145688-2598266; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Set-Cookie: session-id-time=2082787201l; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Vary: Origin,Content-Type,Accept-Encoding,X-Amzn-CDN-Cache,X-Amzn-AX-Treatment,User-Agent
+Permissions-Policy: interest-cohort=()
+Content-Length: 76
+
+{
+    "data": {
+        "primeMarketplace": {
+            "marketplaceCode": "DE",
+            "id": "AMAZONID"
+        }
+    }
+}
+```
+
+```
+POST https://gaming.amazon.com/graphql HTTP/1.1
+Host: gaming.amazon.com
+User-Agent: GraphQL.Client/3.2.2.0
+x-amz-access-token: Atna|XXXX
+client-id: AmazonGamesApp
+prime-gaming-language: de-DE
+Content-Type: application/json; charset=utf-8
+Content-Length: 73
+
+{
+    "query": "query{countryOfResidence{countryCode,primeGamingEligibility}}"
+}
+```
+```
+HTTP/1.1 200 OK
+Server: Server
+Date: Thu, 03 Feb 2022 12:35:13 GMT
+Connection: keep-alive
+Set-Cookie: session-id=140-3055003-5186211; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Set-Cookie: session-id-time=2082787201l; Domain=.amazon.com; Expires=Tue, 01-Jan-2036 08:00:01 GMT; Path=/; Secure
+Vary: Origin,Content-Type,Accept-Encoding,X-Amzn-CDN-Cache,X-Amzn-AX-Treatment,User-Agent
+Permissions-Policy: interest-cohort=()
+Content-Length: 89
+
+{
+    "data": {
+        "countryOfResidence": {
+            "countryCode": "DE",
+            "primeGamingEligibility": "SUPPORTED"
+        }
+    }
+}
+```
 
