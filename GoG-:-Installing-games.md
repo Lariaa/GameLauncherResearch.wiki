@@ -1,7 +1,7 @@
 The Galaxy Client supports different methods to download and install games depending on the target platform of the game
 
 ### Linux
-Self-Extracing .sh Skripts that extract an included archive. It is using a customised version of https://makeself.io/
+Self-Extracing .sh Scripts that extract an included archive. It is using a customized version of https://makeself.io/
 These can easily be unpacked with unzip.
 
 ### Mac
@@ -270,7 +270,7 @@ GET https://cdn.gog.com/content-system/v2/meta/46/97/46971c97767be43494aaf31a335
 **Depot informations**
 
 This is a manifest we got from first element of `depots` array - `9fecd730b966b6bb89048c407ca5a691`
-Based on that we can provide ourselves with exact URL to the resource
+Based on that we can provide ourselves with exact URL to the resource. Of course you want to loop through every depot you want to download.
 
 GALAXY_PATH based on manifest we have will look like this `9f/ec/9fecd730b966b6bb89048c407ca5a691`
 Do you see a patetrn here? 😄
@@ -387,6 +387,100 @@ GET https://cdn.gog.com/content-system/v2/meta/GALAXY_PATH
     "version": 2
 }
 ```
+Depot objects breakdown:
+- `path` - Path to target file
+- `chunks` - for bigger files, this can have thousands of chunks
+- `type` - DepotFile or DepotDirectory, DepotDirectory object contains only path for the directory to be created
+- `sha256` - sum for uncompressed file, this is present only when there are more than one chunks
+- `md5` - sum for uncompressed file, this is present only when there are more than one chunks
+
+If file contains one chunk sha256 and md5 are available in that one chunk object.
+Note: sometimes sha256 isn't present, same happens with md5. Always one of them is available 
+
+**Obtaining secure link**
+
+This endpoint requires Authentication
+This provides us a CDN's list with parameters, priority and how to fill url_format with them.
+```
+GET https://content-system.gog.com/products/<GAME_ID>/secure_link?generation=2&_version=2&path=/
+```
+```json
+{
+	"product_id": 1207658924,
+	"type": "depot",
+	"urls": [
+		{
+			"endpoint_name": "lumen",
+			"url_format": "{base_url}\/token=nva={expires_at}~dirs={dirs}~token={token}{path}",
+			"parameters": {
+				"base_url": "https:\/\/gog-cdn-lumen.secure2.footprint.net",
+				"path": "\/content-system\/v2\/store\/1207658924",
+				"token": "0652897d4916f2dc89dfd",
+				"expires_at": 1644571499,
+				"dirs": 4
+			},
+			"priority": 97,
+			"max_fails": 100,
+			"supports_generation": [
+				2
+			]
+		},
+		{
+			"endpoint_name": "akamai_edgecast_proxy",
+			"url_format": "{base_url}\/{path}?__token__={token}",
+			"parameters": {
+				"base_url": "https:\/\/cdn-akamai-ec.gog-services.com",
+				"path": "content-system\/v2\/store\/1207658924",
+				"token": "exp=1644656999~acl=\/content-system\/v2\/store\/1207658924\/*~hmac=a3c112659cfb398a1c860ca010028e5ccfda9176836d93e67dcca4f58d322cab"
+			},
+			"priority": 1,
+			"max_fails": 100,
+			"supports_generation": [
+				2
+			]
+		},
+		{
+			"endpoint_name": "edgecast",
+			"url_format": "{base_url}\/{path}?{token}",
+			"parameters": {
+				"base_url": "https:\/\/cdn.gog.com",
+				"path": "content-system\/v2\/store\/1207658924",
+				"token": "<Token will be here>"
+			},
+			"priority": 1,
+			"max_fails": 100,
+			"supports_generation": [
+				1,
+				2
+			]
+		},
+		{
+			"endpoint_name": "high_winds",
+			"url_format": "{base_url}\/{path}?ttl={ttl}&hw_l={l}&hw_token={token}&_token={gog_token}&source={source}",
+			"parameters": {
+				"base_url": "https:\/\/cdn-hw.gog.com",
+				"path": "content-system\/v2\/store\/1207658924",
+				"ttl": 1644656999,
+				"l": 35,
+				"token": "abaf09dab36fcfcee139292048677cba",
+				"gog_token": "<Token will be here>",
+				"source": "hw"
+			},
+			"priority": 1,
+			"max_fails": 10,
+			"supports_generation": [
+				2
+			]
+		}
+	]
+}
+```
+**IMPORTANT**
+When selecting the CDN you should pick that with lowest priority.
+
+To not spam this endpoint for each chunk, it's advised to store the best endpoint and append GALAXY_PATH we learned how to calculate earlier, to the path parameter.
+
+You can now obtain compressed chunk of the file with this formula. Decompressing works the same way as decompressing the responses of meta endpoints. `zlib` encoded with 15 window size.
 
 **V1**
 
