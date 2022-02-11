@@ -65,7 +65,7 @@ GET https://content-system.gog.com/products/GAME_ID/os/PLATFORM/builds?generatio
 - `generation` provides us with information which Depot version that build uses
 - `link` 
 
-**Getting Meta data**
+#### Getting Meta data
 
 This endpoint returns compressed JSON data [see Decompressing Example]()
 ```
@@ -267,7 +267,7 @@ GET https://cdn.gog.com/content-system/v2/meta/46/97/46971c97767be43494aaf31a335
 - `depots` the most interesting part since this array contains **manifest**, **languages supported by this depot** and **size** information
 
 
-**Depot informations**
+#### Depot informations
 
 This is a manifest we got from first element of `depots` array - `9fecd730b966b6bb89048c407ca5a691`
 Based on that we can provide ourselves with exact URL to the resource. Of course you want to loop through every depot you want to download.
@@ -397,7 +397,7 @@ Depot objects breakdown:
 If file contains one chunk sha256 and md5 are available in that one chunk object.
 Note: sometimes sha256 isn't present, same happens with md5. Always one of them is available 
 
-**Obtaining secure link**
+#### Obtaining secure link
 
 This endpoint requires Authentication
 This provides us a CDN's list with parameters, priority and how to fill url_format with them.
