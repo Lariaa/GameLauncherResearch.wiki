@@ -3212,7 +3212,8 @@ X-Amz-Signature=ec96088f8ce192e3dd4067b02d7b27255af4795a96cbab0f3c504dab7215653b
     "manifestSignature": "Kd9FRes/bHX1TpmOS0wxB25uQTOLmpK6voC1J405ORCCnAfvPeb4HOA841hyCSTfVrgnDJGT2W02zkNOBCrSwir75uEfBt02/K8JJumZha+KzZpVaj5Yw5rorp0oN+0kvDPJI6J1FWVQfVStGq09LWS9ELxVfsZl2SgZVfVS66yzv3VUocSnsDFv3YmUSBXBVqO5lHI1hv8OvL3o/ydrAdHPtG+9+JNKMt9XSpQq+6VknJOe84qsbmuFPQkFTKZaX9cWtUbOAnckwjlcSkc3wVqzoCiiUhVmEET/nL43XjH14tuSMokNJJL5FxTh2OC+VJQJnzEuckRJ8le062xprA==",
     "updateSize": 0,
     "versionId": "36fda2b7-fdc2-4b1d-ad37-babf1504f7cf"
-}```
+}
+```
 # Authentication stuff
 
 
@@ -6427,7 +6428,8 @@ X-Amz-Signature=ec96088f8ce192e3dd4067b02d7b27255af4795a96cbab0f3c504dab7215653b
     "manifestSignature": "Kd9FRes/bHX1TpmOS0wxB25uQTOLmpK6voC1J405ORCCnAfvPeb4HOA841hyCSTfVrgnDJGT2W02zkNOBCrSwir75uEfBt02/K8JJumZha+KzZpVaj5Yw5rorp0oN+0kvDPJI6J1FWVQfVStGq09LWS9ELxVfsZl2SgZVfVS66yzv3VUocSnsDFv3YmUSBXBVqO5lHI1hv8OvL3o/ydrAdHPtG+9+JNKMt9XSpQq+6VknJOe84qsbmuFPQkFTKZaX9cWtUbOAnckwjlcSkc3wVqzoCiiUhVmEET/nL43XjH14tuSMokNJJL5FxTh2OC+VJQJnzEuckRJ8le062xprA==",
     "updateSize": 0,
     "versionId": "36fda2b7-fdc2-4b1d-ad37-babf1504f7cf"
-}```
+}
+```
 
 ### Prior Work
 https://github.com/derrod/twl.py
