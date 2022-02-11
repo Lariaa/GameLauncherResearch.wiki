@@ -400,7 +400,7 @@ Note: sometimes sha256 isn't present, same happens with md5. Always one of them 
 #### Obtaining secure link
 
 This endpoint requires Authentication
-This provides us a CDN's list with parameters, priority and how to fill url_format with them.
+This provides us a CDN's list with priority, parameters and how to fill url_format with them.
 ```
 GET https://content-system.gog.com/products/<GAME_ID>/secure_link?generation=2&_version=2&path=/
 ```
