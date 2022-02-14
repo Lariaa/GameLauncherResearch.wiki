@@ -189,6 +189,11 @@ Content-Length: 647
 }
 ```
 
+## Ubi Download
+
+Ubi Connect constructs the download url and then sends it to dmx.upc.ubisoft.com to get a proper signature for the hmac parameter
+This is done in some sort of grpc dialect. To make it more readable you have to use 
+https://github.com/claabs/ubisoft-dmx-decode .
 
 
 
@@ -200,5 +205,6 @@ Content-Length: 647
 ## Ressources
 * https://github.com/ngo/win-frida-scripts
 * https://github.com/claabs/uplay-install-reverse
+* https://github.com/claabs/ubisoft-dmx-decode
 * https://github.com/lutris/lutris/tree/master/lutris/util/ubisoft
 * https://github.com/FriendsOfGalaxy/galaxy-integration-uplay
