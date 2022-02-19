@@ -6434,3 +6434,5 @@ X-Amz-Signature=ec96088f8ce192e3dd4067b02d7b27255af4795a96cbab0f3c504dab7215653b
 ### Prior Work
 https://github.com/derrod/twl.py
 
+### Resources:
+https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
