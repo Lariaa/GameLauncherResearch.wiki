@@ -82,4 +82,18 @@ if you fail to add the correct **_gog_request_id** the server will reply with:
 
 TODO: figure out how the _gog_request_id is generated.
 
+The string ```gog_request_id``` can be found in the following files that might serve as a target for decompiling /hooking
+
+```
+C:\ProgramData\GOG.com\Galaxy\logs\CommunicationService.log
+C:\ProgramData\GOG.com\Galaxy\redists\GalaxyCommunication.exe
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-15\GalaxyPeer.dll
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-15\GalaxyPeer64.dll)
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-16\GalaxyPeer.dll
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-16\GalaxyPeer64.dll)
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-17\GalaxyPeer.dll)
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-17\GalaxyPeer64.dll)
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-18\GalaxyPeer.dll)
+C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-18\GalaxyPeer64.dll)
+```
 
