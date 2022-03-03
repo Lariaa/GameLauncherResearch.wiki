@@ -1,10 +1,10 @@
 The Galaxy Client supports different methods to download and install games depending on the target platform of the game
 
-### Linux
+## Linux
 Self-Extracing .sh Scripts that extract an included archive. It is using a customized version of https://makeself.io/
 These can easily be unpacked with unzip.
 
-### Mac
+## Mac
 Supports installers
 
 - Offline Installers
@@ -13,7 +13,7 @@ Supports installers
 GoG uses `osx` as platform name.
 See [Windows](#windows), since steps are the same.
 
-### Windows
+## Windows
 
 - Offline Installers
 For every DLC and the game there is a Binary that you can run. These are mostly made with Innosetup and can be extracted with https://constexpr.org/innoextract/ 
@@ -22,7 +22,7 @@ For every DLC and the game there is a Binary that you can run. These are mostly 
 
 These come in two versions
 
-**V2**
+### V2
 
 This newer version allows downloading game files that are compressed using `zlib` with window size of 15.
 
@@ -33,7 +33,7 @@ Where GAME_ID is `1508702879`
 
 PLATFORM for now can be `windows` and `osx`
 
-**Getting Builds data**
+#### Getting Builds data
 ```
 GET https://content-system.gog.com/products/GAME_ID/os/PLATFORM/builds?generation=2
 ```
@@ -480,12 +480,246 @@ When selecting the CDN you should pick that with lowest priority.
 
 To not spam this endpoint for each chunk, it's advised to store the best endpoint and append GALAXY_PATH we learned how to calculate earlier, to the path parameter.
 
-You can now obtain compressed chunk of the file with this formula. Decompressing works the same way as decompressing the responses of meta endpoints. `zlib` encoded with 15 window size.
+You can now obtain compressed chunk of the file with this formula. Decompressing files works the same way as decompressing the responses of meta endpoints. `zlib` encoded with 15 window size.
 
-**V1**
+#### File download
+Just append a GALAXY_PATH to endpoint path to download the file. ([Depot Informations](#depot-informations))
 
+### V1
+
+Steps are really similar to [V2](#V2).
+Differences are *response structure*, *no compression*, *no file chunks*.
+In this example we will cover it based on data of [Indiana Jones® and the Emperor's Tomb™](https://www.gog.com/game/indiana_jones_and_the_emperors_tomb) - where GAME_ID is 1425034773
+
+#### Getting Builds data
+```
+GET https://content-system.gog.com/products/GAME_ID/os/PLATFORM/builds?generation=1
+```
+Note you can select generation you support. However you probably should get it with generation=2 parameter and then detect depot version used in preferred build.
+```json
+{
+	"total_count": 2,
+	"count": 2,
+	"items": [
+		{
+			"build_id": "48953126409549870",
+			"product_id": "1425034773",
+			"os": "windows",
+			"branch": null,
+			"version_name": "25032016",
+			"tags": [],
+			"public": true,
+			"date_published": "2016-03-25T14:40:55+0000",
+			"generation": 1,
+			"link": "https://gog-cdn-lumen.secure2.footprint.net/content-system/v1/manifests/1425034773/windows/60437948/repository.json",
+			"legacy_build_id": 60437948
+		},
+		{
+			"build_id": "15741",
+			"product_id": "1425034773",
+			"os": "windows",
+			"branch": null,
+			"version_name": "",
+			"tags": [],
+			"public": true,
+			"date_published": "2015-05-29T14:39:40+0000",
+			"generation": 1,
+			"link": "https://gog-cdn-lumen.secure2.footprint.net/content-system/v1/manifests/1425034773/windows/39281980/repository.json",
+			"legacy_build_id": 39281980
+		}
+	],
+	"has_private_branches": false
+}
+```
+- `link` - url to manifest (meta)
+- `generation` - version of the depot
+
+
+#### Getting Meta data
+```
+GET https://gog-cdn-lumen.secure2.footprint.net/content-system/v1/manifests/1425034773/windows/60437948/repository.json
+```
+If you wonder where we got that url from, see [Getting Builds Data](#getting-builds-data)
+```json
+{
+    "product" : {
+        "rootGameID" : "1425034773",
+        "timestamp"  : 60437948,
+        "gameIDs"    : [
+            {
+                "standalone" : true,
+                "name"       : {
+                    "en" : "Indiana Jones\u00AE and the Emperor's Tomb\u2122"
+                },
+                "gameID"     : "1425034773",
+                "dependencies" : [
+                ]
+            }
+        ],
+        "support_commands" : [
+            {
+                "languages" : [
+                    "Neutral"
+                ],
+                "argument"  : "",
+                "gameID"    : "1425034773",
+                "systems"   : [
+                    "Windows"
+                ],
+                "executable" : "/galaxy_indiana_jones_and_the_emperors_tomb_2.0.0.7.exe"
+            }
+        ],
+        "depots"           : [
+            {
+                "languages" : [
+                    "Neutral"
+                ],
+                "manifest"  : "34a5fd5a-b54d-4d15-ae99-ae02d8f0a6d2.json",
+                "gameIDs"   : [
+                    "1425034773"
+                ],
+                "size"      : "1296880",
+                "systems"   : [
+                    "Windows"
+                ]
+            },
+            {
+                "languages" : [
+                    "English"
+                ],
+                "manifest"  : "5a71e7ac-4725-41c9-84aa-ee6f3c633fab.json",
+                "gameIDs"   : [
+                    "1425034773"
+                ],
+                "size"      : "1347732297",
+                "systems"   : [
+                    "Windows"
+                ]
+            },
+            {
+                "languages" : [
+                    "German"
+                ],
+                "manifest"  : "5c41eff9-faee-4c67-bb12-c62ae45144ef.json",
+                "gameIDs"   : [
+                    "1425034773"
+                ],
+                "size"      : "1363469294",
+                "systems"   : [
+                    "Windows"
+                ]
+            },
+            {
+                "languages" : [
+                    "French"
+                ],
+                "manifest"  : "82187f21-e245-439b-879d-926c3e96fee1.json",
+                "gameIDs"   : [
+                    "1425034773"
+                ],
+                "size"      : "1370017724",
+                "systems"   : [
+                    "Windows"
+                ]
+            },
+            {
+                "languages" : [
+                    "Italian"
+                ],
+                "manifest"  : "22e20430-b65e-4ed6-ba75-33c6cd11d475.json",
+                "gameIDs"   : [
+                    "1425034773"
+                ],
+                "size"      : "1352800619",
+                "systems"   : [
+                    "Windows"
+                ]
+            },
+            {
+                "redist" : "DirectX",
+                "executable" : "__redist/DirectX/DXSETUP.exe",
+                "argument"   : "/silent"
+            }
+        ],
+        "installDirectory" : "Indiana Jones and the Emperor's Tomb",
+        "projectName"      : "Indiana Jones\u00AE and the Emperor's Tomb\u2122"
+    },
+    "version" : 1
+}
+```
+#### Depot informations
+URL is basically a `repository.json` url from previous step, instead of `repository.json` we replace it with `manifest` of the depot we want to get more info about.
+```
+GET https://gog-cdn-lumen.secure2.footprint.net/content-system/v1/manifests/1425034773/windows/60437948/5a71e7ac-4725-41c9-84aa-ee6f3c633fab.json
+```
+```json
+{
+	"version": 1,
+	"depot": {
+		"name": "Indiana Jones® and the Emperor's Tomb™",
+		"files": [
+			{
+				"path": "/GameData/indy/meshes/Props/Mission07/dragonorb.gin",
+				"size": 0
+			},
+			{
+				"path": "/EmperorsTomb.exe",
+				"size": 0
+			},
+			{
+				"offset": 1318453206,
+				"hash": "e879f39f83301a8ad8ed3747e1acf614",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/meshes/Chars/Common/r_indy.csv",
+				"size": 8
+			},
+			{
+				"offset": 1185917263,
+				"hash": "99c06ff9132cb23b4b1d490c42ed7447",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/interfc/Update.bat",
+				"size": 19
+			},
+			{
+				"offset": 1185917282,
+				"hash": "ee524ccf5ccdccae545f52a533b73e8a",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/interfc/Fonts/convert.bat",
+				"size": 25
+			},
+			{
+				"offset": 1206430843,
+				"hash": "0f3fd377d5c091316b14bdff5572247e",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/meshes/Props/Mission07/incense.mtx",
+				"size": 36
+			},
+			{
+				"offset": 1206430843,
+				"hash": "0f3fd377d5c091316b14bdff5572247e",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/meshes/Props/Weapons/throwing.mtx",
+				"size": 36
+			},
+			{
+				"offset": 1206430843,
+				"hash": "0f3fd377d5c091316b14bdff5572247e",
+				"url": "1425034773/main.bin",
+				"path": "/GameData/indy/meshes/Props/Arch/Lights/spotlight.mtx",
+				"size": 36
+			}
+                        THERE IS MORE BUT I SHORTENED A RESPONSE FOR DOCS PURPOSES
+                ]
+       }
+}
+```
+- `hash` - md5 checksum for verifying the file
+- `url` path to the resource
+- `path` - path where file should be located
+- `offset` - useful for Range header later
+- `size` - size of the file, will be useful for Range header too
+
+As you can see all of them are linking to the same file. Here comes a `Range` header you should send with a download request. (more info later)
+
+#### Generating a secure link
 ToBeDone
-
-
-
-
