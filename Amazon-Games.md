@@ -3,6 +3,8 @@
 ## Login Process in Code:
 https://github.com/audiamus/BookLibConnect/blob/185ba5ce7c5be6b5772c803594fac1604353a923/src/Connect.lib.core/Authorize.cs
 
+# Login process explained in words:
+https://audible.readthedocs.io/_/downloads/en/latest/pdf/
 
 ## Token Refresh
 
