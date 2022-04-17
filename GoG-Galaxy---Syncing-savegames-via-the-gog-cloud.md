@@ -55,9 +55,11 @@ which gives us back
 } 
 ```
 # Uploading files
-Every file from this savegame folder is uploaded via
+Galaxy recursively uploads all the files inside of saves directory path you obtained earlier 
+
 In example below `Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg` is a filename.
 If a file is in a directory filename would look like `DIRECTORY NAME/Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg`
+
 All files uploaded have to be `gzip` encoded with compression level of `6`
 
 Crucial headers in upload requests are
