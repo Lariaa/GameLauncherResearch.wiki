@@ -1,10 +1,21 @@
 Cloudsync for Savegames:
 
+# Obtaining Access Token
+We have to get a bearer token authorized to do stuff related to specific game.
+We can do so by making a request below.
+
+You can obtain CLIENT_ID and CLIENT_SECRET from game manifest, [[documented here|GoG-:-Installing-games#getting-meta-data]]
+
+```
+POST https://auth.gog.com/token?client_id=<CLIENT_ID>&client_secret=<CLIENT_SECRET>&grant_type=refresh_token&refresh_token={REFRESH_TOKEN}&without_new_session=1
+```
+For endpoints in `cloudstorage.gog.com` you have to use bearer token obtained this way, there is no need to store it anywhere.
+
+# Remote config endpoint
 To see if a certain game supports this feature we ask for the ****clientId****. Which can be acquired from `goggame-<GAMEID>.info` file in game directory.
-
-`GET /components/galaxy_client/clients/<CLIENTID>?component_version=2.0.43 HTTP/1.1
-Host    remote-config.gog.com`
-
+```
+GET https://remote-config.gog.com/components/galaxy_client/clients/<CLIENTID>?component_version=2.0.43
+```
 for DeusEx: Mankind Divided
 
 which gives us back
@@ -43,12 +54,21 @@ which gives us back
     "bases": []
 } 
 ```
+# Uploading files
 Every file from this savegame folder is uploaded via
+In example below `Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg` is a filename.
+If a file is in a directory filename would look like `DIRECTORY NAME/Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg`
+All files uploaded have to be `gzip` encoded with compression level of `6`
+
+Crucial headers in upload requests are
+- `X-Object-Meta-LocalLastModified` - Last modification date in UTC timezone in `ISO 8601` format
+- `Etag` - a MD5 checksum of a file you are uploading
+- `Authorization`
 
 ```
 HTTP/1.1 100 Continue
 
-PUT /v1/>USERID>/>GAMEID>/saves/Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg?_gog_request_id=<REQUESTID> HTTP/1.1
+PUT /v1/>USERID>/>CLIENTID>/saves/Quick Save (Backup)(12_28_2021 5-34-49 PM).jpg?_gog_request_id=<REQUESTID> HTTP/1.1
 Host: cloudstorage.gog.com
 Accept: */*
 Accept-Encoding: gzip
@@ -62,38 +82,11 @@ User-Agent: GOGGalaxyCommunicationService/2.0.4.164 (Windows_32bit)
 Etag: f82b6bc83773cd1587460941b63c03b3
 Content-Type: application/octet-stream
 Content-Encoding: gzip
-Authorization: Bearer 
+Authorization: Bearer TOKEN
 Content-Length: 32250
 Expect: 100-continue
 ```
 Game used for this example is Disco Elysium.
 
-
-Upload error:
-
-if you fail to add the correct **_gog_request_id** the server will reply with:
-
-```
-{
-    "error": "forbidden",
-    "error_description": "Only owner of the resource can access it"
-}
-```
-
-TODO: figure out how the _gog_request_id is generated.
-
-The string ```gog_request_id``` can be found in the following files that might serve as a target for decompiling /hooking
-
-```
-C:\ProgramData\GOG.com\Galaxy\logs\CommunicationService.log
-C:\ProgramData\GOG.com\Galaxy\redists\GalaxyCommunication.exe
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-15\GalaxyPeer.dll
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-15\GalaxyPeer64.dll)
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-16\GalaxyPeer.dll
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-16\GalaxyPeer64.dll)
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-17\GalaxyPeer.dll)
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-17\GalaxyPeer64.dll)
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-18\GalaxyPeer.dll)
-C:\ProgramData\GOG.com\Galaxy\redists\peer\msvc-18\GalaxyPeer64.dll)
-```
-
+# Downloading files
+TBD
