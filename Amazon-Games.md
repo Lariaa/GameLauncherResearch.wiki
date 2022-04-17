@@ -6336,58 +6336,6 @@ Permissions-Policy: interest-cohort=()
 }
 ```
 
-
-### Download&Install Games
-
-```
-POST https://sds.amazon.com/amazon/ HTTP/1.1
-Host: sds.amazon.com
-Content-Type: application/json; charset=utf-8
-UserAgent: com.amazon.agslauncher.win/2.1.6485.3
-X-Amz-Target: com.amazonaws.gearbox.softwaredistribution.service.model.SoftwareDistributionService.GetDownloadManifestV3
-x-amzn-token: Atna|
-Content-Length: 160
-Content-Encoding: amz-1.0
-
-{
-    "adgGoodId": "aebf5ca6-62a5-909a-aee0-815daa65de35",
-    "previousVersionId": null,
-    "keyId": "keyId",
-    "Operation": "GetDownloadManifestV3"
-}
-```
-
-
-
-```
-HTTP/1.1 200 OK
-Server: Server
-Date: Thu, 03 Feb 2022 12:35:25 GMT
-Content-Type: application/json
-Content-Length: 1185
-Connection: keep-alive
-x-amz-rid: VHX0JF7KV478ARF9A613
-x-amzn-RequestId: d7b78e5e-7fd5-4ae6-a8c5-67b16ffe9540
-Vary: Content-Type,Accept-Encoding,X-Amzn-CDN-Cache,X-Amzn-AX-Treatment,User-Agent
-Permissions-Policy: interest-cohort=()
-{
-    "downloadUrls": ["https://client.legacy-app.games.a2z.com/presigned/manifests/9e08d279-f448-4596-8cff-3c32fade6d4e?X-Amz-Algorithm=AWS4-HMAC-SHA256
-X-Amz-Date=20220203T074006Z
-X-Amz-SignedHeaders=host
-X-Amz-Expires=129600
-X-Amz-Credential=Credential/20220203/us-east-1/s3/aws4_request
-X-Amz-Signature=ec96088f8ce192e3dd4067b02d7b27255af4795a96cbab0f3c504dab7215653b", "https://protobuf-manifest-us-east-1-prod.s3.amazonaws.com/9e08d279-f448-4596-8cff-3c32fade6d4e?X-Amz-Algorithm=AWS4-HMAC-SHA256
-X-Amz-Date=20220203T074006Z
-X-Amz-SignedHeaders=host
-X-Amz-Expires=129600
-X-Amz-Credential=CREDENTIAL/20220203/us-east-1/s3/aws4_request
-X-Amz-Signature=ec96088f8ce192e3dd4067b02d7b27255af4795a96cbab0f3c504dab7215653b"],
-    "manifestSignature": "Kd9FRes/bHX1TpmOS0wxB25uQTOLmpK6voC1J405ORCCnAfvPeb4HOA841hyCSTfVrgnDJGT2W02zkNOBCrSwir75uEfBt02/K8JJumZha+KzZpVaj5Yw5rorp0oN+0kvDPJI6J1FWVQfVStGq09LWS9ELxVfsZl2SgZVfVS66yzv3VUocSnsDFv3YmUSBXBVqO5lHI1hv8OvL3o/ydrAdHPtG+9+JNKMt9XSpQq+6VknJOe84qsbmuFPQkFTKZaX9cWtUbOAnckwjlcSkc3wVqzoCiiUhVmEET/nL43XjH14tuSMokNJJL5FxTh2OC+VJQJnzEuckRJ8le062xprA==",
-    "updateSize": 0,
-    "versionId": "36fda2b7-fdc2-4b1d-ad37-babf1504f7cf"
-}
-```
-
 ### Prior Work
 https://github.com/derrod/twl.py
 
