@@ -91,4 +91,17 @@ Expect: 100-continue
 Game used for this example is Disco Elysium.
 
 # Downloading files
-TBD
+
+Same as Uploading, except you use GET method, here you won't need any headers except `Authorization`. 
+
+You also should look for `X-Object-Meta-LocalLastModified` in response headers. And update downloaded files timestamp respectively.
+
+
+# Listing Files in the Cloud
+To get the list of the files just point to the saves path in your request
+```
+GET /v1/>USERID>/>CLIENTID>/saves/
+```
+You may want to use `Accept: application/json` header, this will return more than names of the files.
+
+TO DO: Add examples
