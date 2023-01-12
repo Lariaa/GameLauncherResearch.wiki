@@ -4,6 +4,11 @@ The Galaxy Client supports different methods to download and install games depen
 Self-Extracing .sh Scripts that extract an included archive. It is using a customized version of https://makeself.io/
 These can easily be unpacked with unzip.
 
+For Heroic Games Launcher purposes there is a demo tool developed for selectively downloading files directly from CDN, without downloading full installer.  
+Using `Range` headers script parses ZIP file embedded in the installer, being able to create manifests and verifying downloaded files. GitHub gist with mentioned script: https://gist.github.com/imLinguin/603c2d879c3db29eb8fff604216adfc4
+
+This solution creates content-system like ability to download only needed files, also speeding up updating
+
 ## Mac
 Supports installers
 
@@ -476,7 +481,9 @@ GET https://content-system.gog.com/products/<GAME_ID>/secure_link?generation=2&_
 }
 ```
 **IMPORTANT**
-When selecting the CDN you should pick that with lowest priority.
+When selecting the CDN you should pick that with highest priority.
+
+If some CDN doesn't work properly, you should fallback to ones with lower priority.
 
 To not spam this endpoint for each chunk, it's advised to store the best endpoint and append GALAXY_PATH we learned how to calculate earlier, to the path parameter.
 
@@ -722,4 +729,17 @@ GET https://gog-cdn-lumen.secure2.footprint.net/content-system/v1/manifests/1425
 As you can see all of them are linking to the same file. Here comes a `Range` header you should send with a download request. (more info later)
 
 #### Generating a secure link
-ToBeDone
+
+This endpoint requires Authentication
+This provides us a CDN's list with priority, parameters and how to fill url_format with them. (just like V2)
+
+Since in one manifest there are also depots for DLCs you need to generate secure link for each one - PRODUCT_ID
+
+
+**It may be possible to ommit PRODUCT_ID and get secure link for BUILD_ID directly (not tested)**
+
+```
+GET https://content-system.gog.com/products/<GAME_ID>/secure_link?_version=2&type=depot&path=/PLATFORM/BUILD_ID/PRODUCT_ID
+```
+
+
