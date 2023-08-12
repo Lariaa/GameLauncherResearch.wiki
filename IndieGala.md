@@ -40,6 +40,9 @@ After successful response client stores username and password pair to `galaClien
 Then `Set-Cookie` header is parsed and re-used for authorization
 
 
+### Google login
+There is also Google login method, (TBA) 
+
 ## Obtaining user data
 
 Request is the same as login one except 
@@ -70,4 +73,17 @@ var _myreq = {
          platform : the_platform
 };
 ```
+
+## Downloading
+
+### Endpoints
+- Base URL - `https://content.indiegalacdn.com`
+- url_proxy_get_latest_build_number - `/get_latest_build_number`
+- url_proxy_start_build_download - `/start_build_download`
+- url_proxy_download_chunk_batch - `/download_chunk_batch`
+
+
+
+
+
 
