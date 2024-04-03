@@ -742,4 +742,7 @@ Since in one manifest there are also depots for DLCs you need to generate secure
 GET https://content-system.gog.com/products/<GAME_ID>/secure_link?_version=2&type=depot&path=/PLATFORM/BUILD_ID/PRODUCT_ID
 ```
 
+####​ File downloading
 
+In each secure link, you can access a `/main.bin`. This is a blob of all files related to that product in the build.  
+For each file you need to create an appropriate [Range](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Range) header based on the file offset and size.
