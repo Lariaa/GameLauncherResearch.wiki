@@ -7,7 +7,7 @@ We can do so by making a request below.
 You can obtain CLIENT_ID and CLIENT_SECRET from game manifest, [[documented here|GoG-:-Installing-games#getting-meta-data]]
 
 ```
-POST https://auth.gog.com/token?client_id=<CLIENT_ID>&client_secret=<CLIENT_SECRET>&grant_type=refresh_token&refresh_token={REFRESH_TOKEN}&without_new_session=1
+GET https://auth.gog.com/token?client_id=<CLIENT_ID>&client_secret=<CLIENT_SECRET>&grant_type=refresh_token&refresh_token={REFRESH_TOKEN}&without_new_session=1
 ```
 For endpoints in `cloudstorage.gog.com` you have to use bearer token obtained this way, there is no need to store it anywhere.
 
