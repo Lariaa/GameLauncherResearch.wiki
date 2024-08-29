@@ -100,7 +100,7 @@ You also should look for `X-Object-Meta-LocalLastModified` in response headers. 
 # Listing Files in the Cloud
 To get the list of the files just point to the saves path in your request
 ```
-GET /v1/>USERID>/>CLIENTID>/saves/
+GET /v1/<USERID>/<CLIENTID>
 ```
 You may want to use `Accept: application/json` header, this will return more than names of the files.
 
